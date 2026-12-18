@@ -20,3 +20,16 @@ def parse_args():
 
     return args
 
+
+def read_tree(args):
+    if args.t:
+        return args.t
+
+    if args.f:
+        file = open(args.f, "r")
+        tree = file.read().strip()
+        file.close()
+        return tree
+
+
+
