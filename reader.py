@@ -33,3 +33,11 @@ def read_tree(args):
 
 
 
+def main():
+    args = parse_args()
+    tree = read_tree(args)
+
+    print(tree)
+
+if __name__ == "__main__":
+    main()
