@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 
 import argparse
+import Biopython
 
 def parse_args():
     parser = argparse.ArgumentParser()
@@ -43,6 +44,15 @@ def read_tree(args):
         file.close()
         return tree
 
+
+def change_label(tree, old_label, new_label):
+    # with Biopython
+    for leaf in tree.get_terminals():
+        if leaf.name == old_label:
+            leaf.name = new_label
+            return 
+
+    print("Nie znaleziono liścia", old_label)
 
 
 def main():
