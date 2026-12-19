@@ -65,7 +65,8 @@ def change_label(tree, old_label, new_label):
 
 def main():
     args = parse_args()
-    tree = read_tree(args)
+    newick_str = read_tree(args)
+    tree = parse_biopython(newick_str)
 
     # 4. Zmiana etykiety liścia
     if args.o and args.n:
