@@ -18,7 +18,7 @@ def parse_args():
         print("Przekaż tylko jedno drzewo: -t lub -f")
         exit()
 
-    if args.t and not args.f:
+    if not args.t and not args.f:
         print("Należy podać -t lub -f")
         exit()
 
