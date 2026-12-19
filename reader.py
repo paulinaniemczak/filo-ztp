@@ -51,7 +51,13 @@ def parse_biopython(newick_str):
     with open("temp_tree.nwk", "w") as plik:
         plik.write(newick_str)
     return Phylo.read("temp_tree.nwk", "newick")
-
+    
+#3. zapis drzewa
+def save_tree(tree, output_path=None):
+    if output_path:
+        Phylo.write(tree, output_path, "newick")
+    else:
+        Phylo.draw_ascii(tree)
 
 def change_label(tree, old_label, new_label):
     # with Biopython
