@@ -2,7 +2,6 @@
 
 import argparse
 from Bio import Phylo
-from Bio.Phylo.BaseTree import Tree, Clade
 
 def parse_args():
     parser = argparse.ArgumentParser()
@@ -51,6 +50,8 @@ def parse_biopython(newick_str):
     with open("temp_tree.nwk", "w") as plik:
         plik.write(newick_str)
     return Phylo.read("temp_tree.nwk", "newick")
+
+
     
 #3. zapis drzewa
 def save_tree(tree, output_path=None):
