@@ -7,6 +7,8 @@ def parse_args():
 
     parser.add_argument("-t", help="drzewo przekazane jako argument")
     parser.add_argument("-f", help="drzewo wczytane z pliku zawierającego jedno drzewo")
+    parser.add_argument("-o", help="stara etykieta")
+    parser.add_argument("-n", help="nowa etykieta")
 
     args = parser.parse_args()
 
