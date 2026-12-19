@@ -12,12 +12,22 @@ def parse_args():
 
     args = parser.parse_args()
 
+    # 1. Wczytywanie danych
     if args.t and args.f:
         print("Przekaż tylko jedno drzewo: -t lub -f")
         exit()
 
     if args.t and args.f:
         print("Należy podać -t lub -f")
+        exit()
+
+    # 4. Zmiana etykiety liścia
+    if args.o and not args.n:
+        print("Podaj również -n")
+        exit()
+
+    if args.n and not args.o:
+        print("Podaj również -o")
         exit()
 
     return args
