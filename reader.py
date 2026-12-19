@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 
 import argparse
-import Biopython
+from Bio import Phylo
 
 def parse_args():
     parser = argparse.ArgumentParser()
@@ -18,7 +18,7 @@ def parse_args():
         print("Przekaż tylko jedno drzewo: -t lub -f")
         exit()
 
-    if args.t and args.f:
+    if args.t and not args.f:
         print("Należy podać -t lub -f")
         exit()
 
@@ -58,6 +58,10 @@ def change_label(tree, old_label, new_label):
 def main():
     args = parse_args()
     tree = read_tree(args)
+
+    # 4. Zmiana etykiety liścia
+    if args.o and args.n:
+        change_label(tree, args.o, args.n)
 
     print(tree)
 
