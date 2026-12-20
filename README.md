@@ -21,7 +21,7 @@ Drzewo wczytane z pliku `in.txt`:
 python reader.py -f in.txt -b
 ```
 
-## Opcje parsowania:
+## Opcje parsowania
 Istnieją dwie opcje, z których należy wybrać jedną:
 
 -w – własny parser, który odczytuje zapis Newick i tworzy strukturę drzewa w postaci zagnieżdżonych list.
@@ -42,7 +42,7 @@ python reader.py -t "((a,c),b);" -b --output out
 
 W powyższym przykładzie drzewo zostanie zapisane do pliku `out` w formacie Newick.
 
-## Zmiana nazwy liścia:
+## Zmiana nazwy liścia
 
 ```bash
 python reader.py -t "((a,c),b);" -w -o a -n z
