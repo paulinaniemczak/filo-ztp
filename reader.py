@@ -126,18 +126,24 @@ def change_label(tree, old_label, new_label):
 
     return False
             
-    print("Nie znaleziono liścia", old_label)
 
 def main():
     args = parse_args()
     newick_str = read_tree(args)
-    tree = parse_biopython(newick_str)
 
-    # 4. Zmiana etykiety liścia
+    # 2. Wybór parsera
+    if args.w:
+        tree = parse_custom(newick_str)
+    else:
+        tree = parse_biopython(newick_str)
+
+    # 3. Zmiana etykiety liścia
     if args.o and args.n:
-        change_label(tree, args.o, args.n)
+        if not change_label(tree, args.o, args.n):
+            print("Nie znaleziono liścia", args.o)
 
-    print(tree)
+    # 4. Wyświetlenie lub zapis drzewa
+    save_tree(tree, args.output)
 
 if __name__ == "__main__":
     main()
