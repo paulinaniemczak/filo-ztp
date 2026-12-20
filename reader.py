@@ -48,16 +48,22 @@ def read_tree(args):
 
 #2. parsowanie drzewa
 
-#a)własny parser
+# a)własny parser
+def parse_custom(newick_str):
+    text = newick_str.strip().replace(";", "")
+    parts = text.split(",")
+    root = Clade()
+    for part in parts:
+        name = part.replace("(", "").replace(")", "").strip()
+        if name:
+            root.clades.append(Clade(name=name))  
+    return Tree(root=root)
 
-
-#b) gotowa implementacja
+# b)gotowa implementacja
 def parse_biopython(newick_str):
     with open("temp_tree.nwk", "w") as plik:
         plik.write(newick_str)
     return Phylo.read("temp_tree.nwk", "newick")
-
-
     
 #3. zapis drzewa
 def save_tree(tree, output_path=None):
