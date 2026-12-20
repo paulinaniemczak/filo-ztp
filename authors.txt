@@ -1,0 +1,3 @@
+Authors: Lidia Łojek, Paulina Niemczak
+GitHub logins: lojeklidia, paulinaniemczak
+Repository address: https://github.com/paulinaniemczak/filo-ztp/tree/main
