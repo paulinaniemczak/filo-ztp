@@ -82,7 +82,7 @@ def change_label(tree, old_label, new_label):
 
 #test parsera drzewa Newick
 def test_parse_custom():
-    assert parse_custom("((a,c),b);") == ["a", "c", "b"]]
+    assert parse_custom("((a,c),b);") == ["a", "c", "b"]
 
 def main():
     args = parse_args()
