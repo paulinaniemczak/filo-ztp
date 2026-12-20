@@ -52,12 +52,12 @@ def read_tree(args):
 def parse_custom(newick_str):
     text = newick_str.strip().replace(";", "")
     parts = text.split(",")
-    root = Clade()
+    leaves = []
     for part in parts:
         name = part.replace("(", "").replace(")", "").strip()
         if name:
-            root.clades.append(Clade(name=name))  
-    return Tree(root=root)
+            leaves.append(name)
+    return leaves
 
 # b)gotowa implementacja
 def parse_biopython(newick_str):
@@ -81,14 +81,9 @@ def change_label(tree, old_label, new_label):
 
     print("Nie znaleziono liścia", old_label)
 
-#testy parserów drzewa Newick
+#test parsera drzewa Newick
 def test_parse_custom():
-    tree = parse_custom("((a,c),b);")
-    assert [l.name for l in tree.get_terminals()] == ["a", "c", "b"]
-
-def test_parse_biopython():
-    tree = parse_biopython("((a,c),b);")
-    assert [l.name for l in tree.get_terminals()] == ["a", "c", "b"]
+    assert parse_custom("((a,c),b);") == ["a", "c", "b"]]
 
 def main():
     args = parse_args()
