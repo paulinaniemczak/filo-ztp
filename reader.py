@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 
 import argparse
+from io import StringIO
 from Bio import Phylo
 
 def parse_args():
@@ -92,6 +93,12 @@ def parse_biopython(newick_str):
     
 #3. zapis drzewa
 def save_tree(tree, output_path=None):
+    # for parse_custom
+    if isinstance(tree, list):
+        newick = str(tree).replace("[", "(").replace("]", ")").replace("'", "") + ";"
+        tree = Phylo.read(StringIO(newick), "newick")
+
+    # for parse_biopython
     if output_path:
         Phylo.write(tree, output_path, "newick")
     else:
