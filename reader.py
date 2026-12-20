@@ -2,6 +2,7 @@
 
 import argparse
 from Bio import Phylo
+from Bio.Phylo.BaseTree import Tree, Clade
 
 def parse_args():
     parser = argparse.ArgumentParser()
@@ -46,6 +47,11 @@ def read_tree(args):
         return tree
 
 #2. parsowanie drzewa
+
+#a)własny parser
+
+
+#b) gotowa implementacja
 def parse_biopython(newick_str):
     with open("temp_tree.nwk", "w") as plik:
         plik.write(newick_str)
@@ -69,6 +75,14 @@ def change_label(tree, old_label, new_label):
 
     print("Nie znaleziono liścia", old_label)
 
+#testy parserów drzewa Newick
+def test_parse_custom():
+    tree = parse_custom("((a,c),b);")
+    assert [l.name for l in tree.get_terminals()] == ["a", "c", "b"]
+
+def test_parse_biopython():
+    tree = parse_biopython("((a,c),b);")
+    assert [l.name for l in tree.get_terminals()] == ["a", "c", "b"]
 
 def main():
     args = parse_args()
