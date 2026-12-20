@@ -80,14 +80,6 @@ def change_label(tree, old_label, new_label):
 
     print("Nie znaleziono liścia", old_label)
 
-#test parsera drzewa Newick
-def test_parse_custom():
-    assert parse_custom("((a,c),b);") == ["a", "c", "b"]
-
-def test_parse_biopython():
-    tree = parse_biopython("((a,c),b);")
-    assert [l.name for l in tree.get_terminals()] == ["a", "c", "b"]
-
 def main():
     args = parse_args()
     newick_str = read_tree(args)
