@@ -2,7 +2,6 @@
 
 import argparse
 from Bio import Phylo
-from Bio.Phylo.BaseTree import Tree, Clade
 
 def parse_args():
     parser = argparse.ArgumentParser()
