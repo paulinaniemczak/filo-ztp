@@ -104,17 +104,20 @@ def change_label(tree, old_label, new_label):
         for leaf in tree.get_terminals():
             if leaf.name == old_label:
                 leaf.name = new_label
-                return 
+                return True
 
     # z własnym parserem
     else:
         for i in range(len(tree)):
             if isinstance(tree[i], list):
-                change_label(tree[i], old_label, new_label)
+                if change_label(tree[i], old_label, new_label):
+                    return True
 
             elif tree[i] == old_label:
                 tree[i] = new_label
-                return
+                return True
+
+    return False
             
     print("Nie znaleziono liścia", old_label)
 
