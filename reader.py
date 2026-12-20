@@ -64,13 +64,25 @@ def read_tree(args):
 # a)własny parser
 def parse_custom(newick_str):
     text = newick_str.strip().replace(";", "")
-    parts = text.split(",")
-    leaves = []
+    parts = text.replace("(", "(,").replace(")", ",)").split(",")
+    tree = []
+    stack = [tree]
+
     for part in parts:
-        name = part.replace("(", "").replace(")", "").strip()
-        if name:
-            leaves.append(name)
-    return leaves
+        name = part.strip()
+
+        if name == "(":
+            branch = []
+            stack[-1].append(branch)
+            stack.append(branch)
+
+        elif name == ")":
+            stack.pop()
+
+        elif name:
+            stack[-1].append(name)
+
+    return tree[0]
 
 # b)gotowa implementacja
 def parse_biopython(newick_str):
