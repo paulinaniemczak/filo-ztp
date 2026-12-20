@@ -8,6 +8,12 @@ def parse_args():
 
     parser.add_argument("-t", help="drzewo przekazane jako argument")
     parser.add_argument("-f", help="drzewo wczytane z pliku zawierającego jedno drzewo")
+
+    parser.add_argument("-w", action="store_true", help="parsowanie drzewa własną funkcją")
+    parser.add_argument("-b", action="store_true", help="parsowanie drzewa z Biopythonem")
+
+    parser.add_argument("--output", help="zapisuje drzewo do wskazanego pliku")
+
     parser.add_argument("-o", help="stara etykieta liścia")
     parser.add_argument("-n", help="nowa etykieta liścia")
 
@@ -21,8 +27,16 @@ def parse_args():
     if not args.t and not args.f:
         print("Należy podać -t lub -f")
         exit()
-        
 
+    # 2. Parsowanie drzewa
+    if not args.w and not args.b:
+        print("Należy podać sposób parsowania drzewa: -w lub -b")
+        exit()
+
+    if args.w and args.b:
+        print("Wybierz tylko jeden sposób parsowania: -w lub -b")
+        exit()    
+        
     # 4. Zmiana etykiety liścia
     if args.o and not args.n:
         print("Podaj również -n")
