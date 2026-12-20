@@ -1,4 +1,3 @@
-from Bio import Phylo
 from reader import parse_biopython
 
 def test_parse_biopython():
