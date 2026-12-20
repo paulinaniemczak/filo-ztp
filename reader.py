@@ -48,7 +48,7 @@ def parse_args():
 
     return args
 
-
+# 1. Wczytywanie danych
 def read_tree(args):
     if args.t:
         return args.t
@@ -97,13 +97,25 @@ def save_tree(tree, output_path=None):
     else:
         Phylo.draw_ascii(tree)
 
+# 4. Zmiana etykiety liścia
 def change_label(tree, old_label, new_label):
-    # with Biopython
-    for leaf in tree.get_terminals():
-        if leaf.name == old_label:
-            leaf.name = new_label
-            return 
+    # z Biopythonem
+    if not isinstance(tree, list):
+        for leaf in tree.get_terminals():
+            if leaf.name == old_label:
+                leaf.name = new_label
+                return 
 
+    # z własnym parserem
+    else:
+        for i in range(len(tree)):
+            if isinstance(tree[i], list):
+                change_label(tree[i], old_label, new_label)
+
+            elif tree[i] == old_label:
+                tree[i] = new_label
+                return
+            
     print("Nie znaleziono liścia", old_label)
 
 def main():
